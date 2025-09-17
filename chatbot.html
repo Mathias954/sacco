@@ -1,0 +1,80 @@
+<!-- sacco-website/frontend/chatbot.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SACCO Chatbot</title>
+  <link rel="stylesheet" href="index.css" />
+  <style>
+   
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">SACCO</div>
+    <nav class="mega-menu">
+      <ul>
+         <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="portal.html">Portal</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="chatbot.html">chatbot</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="chatbot-container">
+    <h2>Ask the SACCO Chatbot</h2>
+    <div class="chatbox" id="chatbox"></div>
+    <div class="input-group">
+      <input type="text" id="userInput" placeholder="Type your question..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </main>
+<a href="chatbot.html" class="btn btn-primary position-fixed bottom-0 end-0 m-4 rounded-circle" style="z-index: 1000;">
+  💬
+</a>
+  <footer>
+    <p>&copy; 2025 SACCO. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const chatbox = document.getElementById('chatbox');
+
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const userMsg = input.value.trim();
+      if (!userMsg) return;
+
+      appendMessage('user', userMsg);
+      input.value = '';
+
+      // Mock bot reply - replace with actual backend API call
+      setTimeout(() => {
+        const botReply = getBotResponse(userMsg);
+        appendMessage('bot', botReply);
+      }, 1000);
+    }
+
+    function appendMessage(sender, text) {
+      const msg = document.createElement('p');
+      msg.className = sender === 'user' ? 'user-msg' : 'bot-msg';
+      msg.innerText = text;
+      chatbox.appendChild(msg);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+fetch('/api/chatbot', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ message: userMsg })
+})
+.then(res => res.json())
+.then(data => appendMessage('bot', data.reply))
+.catch(() => appendMessage('bot', 'Error contacting bot service.'));
+
+  
+  </script>
+</body>
+</html>

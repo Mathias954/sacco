@@ -1,0 +1,91 @@
+<!-- sacco-website/frontend/contact.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | SACCO</title>
+  <link rel="stylesheet" href="index.css" />
+  <style>
+    
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">SACCO</div>
+    <nav class="mega-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="chatbot.html">Chatbot</a></li>
+        <li><a href="portal.html">Portal</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle">☰</button>
+  </header>
+
+  <main class="contact-container">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message" rows="6" required></textarea>
+      <div class="g-recaptcha" data-sitekey="YOUR_RECAPTCHA_SITE_KEY"></div>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div class="contact-info">
+      <h3>Our Contact Information</h3>
+      <p><strong>Office Address:</strong> SACCO Towers, 3rd Floor, Moi Avenue, Nairobi, Kenya</p>
+      <p><strong>Phone:</strong> +254 700 123 456 / +254 720 654 321</p>
+      <p><strong>Email:</strong> info@sacco.org.ke</p>
+      <p><strong>Working Hours:</strong> Monday - Friday, 8:00 AM - 5:00 PM</p>
+    </div>
+
+    <h3>Find Us Here</h3>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3975.8055082430285!2d36.82194611545818!3d-1.2920651360169276!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f10c48cb3a0eb%3A0xacf1f62e0d6f6e0c!2sNairobi!5e0!3m2!1sen!2ske!4v1610950069992!5m2!1sen!2ske"
+      allowfullscreen=""
+      loading="lazy">
+    </iframe>
+  </main>
+
+
+  <form id="contact-form">
+  <input type="text" name="name" placeholder="Your name" required />
+  <input type="email" name="email" placeholder="Your email" required />
+  <textarea name="message" placeholder="Your message" required></textarea>
+  <button type="submit">Send</button>
+</form>
+
+<script>
+  const form = document.getElementById('contact-form');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+
+    const result = await response.json();
+    alert(result.message);
+    form.reset();
+  });
+</script>
+
+
+  <footer>
+    <p>&copy; 2025 SACCO. All Rights Reserved.</p>
+  </footer>
+
+  
+  <script src="js/main.js"></script>
+  
+</body>
+</html>
